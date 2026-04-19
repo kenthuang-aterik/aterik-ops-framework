@@ -1,0 +1,39 @@
+# Server Inventory — Example Configuration
+# Replace with your actual servers before use.
+
+[servers.jump-01]
+ip = "10.0.1.10"
+ssh_user = "ubuntu"
+role = "jump-host"
+groups = ["core", "admin"]
+notes = "Admin jump host — Claude Code agents run here"
+
+[servers.web-01]
+ip = "10.0.1.20"
+ssh_user = "ubuntu"
+role = "web-server"
+groups = ["web", "production"]
+notes = "Public-facing web services"
+
+[servers.db-01]
+ip = "10.0.1.30"
+ssh_user = "ubuntu"
+role = "database"
+groups = ["database", "production"]
+notes = "PostgreSQL primary — contains PII (heightened controls)"
+
+[servers.monitor-01]
+ip = "10.0.1.40"
+ssh_user = "ubuntu"
+role = "monitoring"
+groups = ["monitoring", "core"]
+notes = "Prometheus + Grafana stack"
+
+# Server groups — used by /fleet-status and /security-audit
+[groups]
+core = ["jump-01", "monitor-01"]
+production = ["web-01", "db-01"]
+web = ["web-01"]
+database = ["db-01"]
+monitoring = ["monitor-01"]
+admin = ["jump-01"]
